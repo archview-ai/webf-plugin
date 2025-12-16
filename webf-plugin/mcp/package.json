@@ -1,0 +1,17 @@
+{
+  "name": "openwebf-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "dev": "node dist/server.cjs",
+    "docs:update": "python3 scripts/update-docs.py",
+    "docs:build-from-docfetch": "python3 scripts/update-docs.py --from-dir ../../.docfetch",
+    "mcp:smoke-test": "node scripts/mcp-smoke-test.mjs",
+    "self-test": "node scripts/self-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "esbuild": "^0.27.1"
+  }
+}

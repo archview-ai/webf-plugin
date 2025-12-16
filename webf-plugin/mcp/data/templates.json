@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "generatedAt": "2025-12-15T01:52:21.264953Z",
+  "templates": [
+    {
+      "id": "bridge-module/typescript-module-dts",
+      "name": "Bridge Module: *.module.d.ts skeleton",
+      "description": "TypeScript definition file used by webf module-codegen to generate Dart bindings.",
+      "files": [
+        {
+          "path": "lib/src/example.module.d.ts",
+          "content": "interface ShareTextOptions {\n  title?: string;\n  text?: string;\n  url?: string;\n}\n\ninterface WebFShareModule {\n  shareText(options: ShareTextOptions): Promise<boolean>;\n}\n\nexport const WebFShare: WebFShareModule;\n"
+        }
+      ]
+    },
+    {
+      "id": "bridge-module/dart-webfbasemodule",
+      "name": "Bridge Module: Dart WebFBaseModule skeleton",
+      "description": "Dart module skeleton for exposing services to JavaScript via WebF bridge modules.",
+      "files": [
+        {
+          "path": "lib/src/example_module.dart",
+          "content": "import 'package:webf/webf.dart';\n\nclass ExampleModule extends WebFBaseModule {\n  ExampleModule(ModuleManager manager) : super(manager);\n\n  @override\n  String get name => 'Example';\n\n  @override\n  void dispose() {}\n\n  @invokeModule\n  Future<bool> shareText(String text) async {\n    // TODO: call your platform service/plugin\n    return true;\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "bridge-module/module-registration",
+      "name": "Bridge Module: Registration helper",
+      "description": "Helper that registers your WebF module(s) with WebF.defineModule().",
+      "files": [
+        {
+          "path": "lib/webf_modules.dart",
+          "content": "import 'package:webf/webf.dart';\n\nimport 'src/example_module.dart';\n\nvoid installWebFModules() {\n  WebF.defineModule((moduleManager) => ExampleModule(moduleManager));\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "bridge-module/module-codegen-commands",
+      "name": "Bridge Module: module-codegen command snippet",
+      "description": "Reference commands for running webf module-codegen (adjust paths/package name for your repo).",
+      "files": [
+        {
+          "path": "openwebf/snippets/module-codegen.md",
+          "content": "# webf module-codegen\n\nRun inside your module folder:\n\n```bash\nwebf module-codegen\n```\n\nExample (monorepo-style):\n\n```bash\nwebf module-codegen ../packages/webf-share   --flutter-package-src=.   --package-name=@openwebf/webf-share\n```\n"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-ui/widgetelement",
+      "name": "Hybrid UI: WidgetElement + custom element registration",
+      "description": "WidgetElement example that dispatches an event to JS, plus a helper to register the custom element.",
+      "files": [
+        {
+          "path": "lib/src/flutter_button.dart",
+          "content": "import 'package:flutter/material.dart';\nimport 'package:webf/webf.dart';\n\nclass FlutterButton extends WidgetElement {\n  FlutterButton(BindingContext context) : super(context);\n\n  @override\n  Widget build(BuildContext context) {\n    final label = getAttribute('label') ?? 'Button';\n\n    return ElevatedButton(\n      onPressed: () => dispatchEvent(Event('press')),\n      child: Text(label),\n    );\n  }\n}\n"
+        },
+        {
+          "path": "lib/webf_custom_elements.dart",
+          "content": "import 'package:webf/webf.dart';\n\nimport 'src/flutter_button.dart';\n\nvoid installWebFCustomElements() {\n  WebF.defineCustomElement('flutter-button', (context) => FlutterButton(context));\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-ui/children-single",
+      "name": "Hybrid UI: Single child pattern",
+      "description": "Helper snippet for rendering a single child node from a WidgetElement (constraint-safe).",
+      "files": [
+        {
+          "path": "lib/openwebf/hybrid_ui_single_child.dart",
+          "content": "import 'package:flutter/widgets.dart';\nimport 'package:webf/webf.dart';\n\nWidget buildSingleChild(WidgetElement widgetElement) {\n  return WebFWidgetElementChild(\n    child: widgetElement.childNodes.isEmpty\n        ? const SizedBox()\n        : widgetElement.childNodes.first.toWidget(),\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-ui/children-multiple",
+      "name": "Hybrid UI: Multiple children pattern",
+      "description": "Example for converting multiple DOM child nodes into Flutter widgets.",
+      "files": [
+        {
+          "path": "lib/openwebf/hybrid_ui_multiple_children.dart",
+          "content": "import 'package:flutter/material.dart';\nimport 'package:webf/webf.dart';\n\nclass FlutterCard extends WidgetElement {\n  FlutterCard(super.context);\n\n  @override\n  WebFWidgetElementState createState() => FlutterCardState(this);\n}\n\nclass FlutterCardState extends WebFWidgetElementState {\n  FlutterCardState(super.widgetElement);\n\n  @override\n  Widget build(BuildContext context) {\n    return Card(\n      child: Column(\n        mainAxisSize: MainAxisSize.min,\n        children: [\n          ...widgetElement.childNodes.map(\n            (node) => WebFWidgetElementChild(child: node.toWidget()),\n          ),\n        ],\n      ),\n    );\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "routing/go-router-webfsubview",
+      "name": "Hybrid Routing: go_router + WebFSubView catch-all",
+      "description": "Catch-all go_router route that maps Flutter routes to WebF routes using WebFSubView.",
+      "files": [
+        {
+          "path": "lib/router.dart",
+          "content": "import 'package:flutter/material.dart';\nimport 'package:go_router/go_router.dart';\nimport 'package:webf/webf.dart';\n\nconst openWebfControllerName = 'app';\n\nfinal router = GoRouter(\n  routes: [\n    GoRoute(\n      path: '/:webfPath(.*)',\n      pageBuilder: (context, state) {\n        final webfPath = state.pathParameters['webfPath'] ?? '';\n        final path = '/$webfPath';\n\n        final controller = WebFControllerManager.instance.getControllerSync(openWebfControllerName)!;\n\n        return MaterialPage(\n          child: WebFSubView(\n            path: path,\n            controller: controller,\n            onAppBarCreated: (title, routeLinkElement) => AppBar(\n              title: Text(title),\n            ),\n          ),\n        );\n      },\n    ),\n  ],\n);\n\n// Use in MaterialApp.router(routerConfig: router)\n"
+        }
+      ]
+    },
+    {
+      "id": "host/controller-manager-init",
+      "name": "Flutter host: WebFControllerManager init helper",
+      "description": "Initialize WebFControllerManager with recommended defaults (edit values to fit your app).",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_controller_manager.dart",
+          "content": "import 'package:webf/webf.dart';\n\nvoid initOpenWebFControllerManager({bool enableDevTools = true}) {\n  WebFControllerManager.instance.initialize(\n    WebFControllerManagerConfig(\n      maxAliveInstances: 5,\n      maxAttachedInstances: 3,\n      autoDisposeWhenLimitReached: true,\n      enableDevTools: enableDevTools,\n    ),\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "host/prerender-controller",
+      "name": "Flutter host: Pre-render a controller with WebFBundle",
+      "description": "Pre-render a WebFController for faster first render, with a simple LCP callback hook.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_prerender.dart",
+          "content": "import 'package:webf/webf.dart';\n\nFuture<void> prerenderOpenWebFController({\n  required String name,\n  required String bundleUrl,\n  String initialRoute = '/',\n}) async {\n  await WebFControllerManager.instance.addWithPrerendering(\n    name: name,\n    createController: () => WebFController(\n      initialRoute: initialRoute,\n    ),\n    bundle: WebFBundle.fromUrl(bundleUrl),\n    setup: (controller) {\n      controller.onLCP = (time, isEvaluated) {\n        // TODO: wire analytics / logging\n        // ignore: avoid_print\n        print('LCP: $time ms (evaluated=$isEvaluated)');\n      };\n    },\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "host/webf-from-controllername",
+      "name": "Flutter host: WebF.fromControllerName widget wrapper",
+      "description": "A small widget wrapper for embedding WebF using an existing controller name.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_view.dart",
+          "content": "import 'package:flutter/material.dart';\nimport 'package:webf/webf.dart';\n\nclass OpenWebFView extends StatelessWidget {\n  final String controllerName;\n\n  const OpenWebFView({super.key, required this.controllerName});\n\n  @override\n  Widget build(BuildContext context) {\n    return WebF.fromControllerName(\n      controllerName: controllerName,\n      loadingWidget: const Center(child: CircularProgressIndicator()),\n    );\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "host/http-cache-mode",
+      "name": "Flutter host: HTTP cache configuration helpers",
+      "description": "Configure HttpCacheMode and provide safe cache clearing helpers.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_cache.dart",
+          "content": "import 'package:webf/webf.dart';\n\nvoid setOpenWebFHttpCacheMode(HttpCacheMode mode) {\n  WebF.setHttpCacheMode(mode);\n}\n\nFuture<void> clearOpenWebFCaches() async {\n  await WebF.clearAllCaches();\n  HttpCacheController.clearMemoryCache();\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "host/theme-sync-materialapp",
+      "name": "Flutter host: ThemeMode.system + WebF (auto sync)",
+      "description": "MaterialApp example showing ThemeMode.system (WebF automatically syncs with system theme).",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_themed_app.dart",
+          "content": "import 'package:flutter/material.dart';\nimport 'package:webf/webf.dart';\n\nclass OpenWebFThemedApp extends StatelessWidget {\n  final String controllerName;\n\n  const OpenWebFThemedApp({super.key, required this.controllerName});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      theme: ThemeData.light(),\n      darkTheme: ThemeData.dark(),\n      themeMode: ThemeMode.system,\n      home: WebF.fromControllerName(\n        controllerName: controllerName,\n      ),\n    );\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "perf/loading-state-events",
+      "name": "Performance: FP/FCP/LCP/DOMContentLoaded/load listeners",
+      "description": "Attach common loading state event listeners to a WebFController for performance monitoring.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_loading_state_events.dart",
+          "content": "import 'package:webf/webf.dart';\n\nvoid attachOpenWebFLoadingStateEvents(WebFController controller) {\n  controller.loadingState.onFirstPaint((event) {\n    // ignore: avoid_print\n    print('FP: ${event.elapsed.inMilliseconds}ms');\n  });\n\n  controller.loadingState.onFirstContentfulPaint((event) {\n    // ignore: avoid_print\n    print('FCP: ${event.elapsed.inMilliseconds}ms');\n  });\n\n  controller.loadingState.onLargestContentfulPaint((event) {\n    // ignore: avoid_print\n    print('LCP: ${event.elapsed.inMilliseconds}ms');\n  });\n\n  controller.loadingState.onDOMContentLoaded((event) {\n    // ignore: avoid_print\n    print('DOM ready: ${event.elapsed.inMilliseconds}ms');\n  });\n\n  controller.loadingState.onWindowLoad((event) {\n    // ignore: avoid_print\n    print('Load complete: ${event.elapsed.inMilliseconds}ms');\n  });\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "perf/loadingstate-dump",
+      "name": "Performance: dumpLoadingState on final LCP",
+      "description": "Dump detailed loading state data at final LCP for diagnosing slow startup.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_loading_state_dump.dart",
+          "content": "import 'package:webf/webf.dart';\n\nvoid attachOpenWebFLoadingStateDump(WebFController controller) {\n  controller.loadingState.onFinalLargestContentfulPaint((event) {\n    final dump = controller.dumpLoadingState(\n      options: LoadingStateDumpOptions.html |\n          LoadingStateDumpOptions.api |\n          LoadingStateDumpOptions.scripts |\n          LoadingStateDumpOptions.networkDetailed,\n    );\n\n    // ignore: avoid_print\n    print(dump.toStringFiltered());\n  });\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "perf/lcp-content-verification",
+      "name": "Performance: LCP content verification",
+      "description": "Create a WebFController with onLCPContentVerification for validating meaningful LCP.",
+      "files": [
+        {
+          "path": "lib/openwebf/openwebf_controller_factory.dart",
+          "content": "import 'package:webf/webf.dart';\n\nWebFController createWebFControllerWithLcpVerification({String initialRoute = '/'}) {\n  return WebFController(\n    initialRoute: initialRoute,\n    onLCPContentVerification: (contentInfo, routePath) {\n      // ignore: avoid_print\n      print('LCP element: ${contentInfo.tagName}');\n      // ignore: avoid_print\n      print('LCP area: ${contentInfo.width}x${contentInfo.height}');\n      // ignore: avoid_print\n      print('Route: $routePath');\n\n      // Verify LCP is meaningful content, not a loading spinner\n      if (contentInfo.tagName == 'IMG' && contentInfo.width < 100) {\n        // ignore: avoid_print\n        print('Warning: LCP may be incorrect (small image)');\n      }\n    },\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "app/theming-prefers-color-scheme-css",
+      "name": "WebF app: prefers-color-scheme CSS skeleton",
+      "description": "CSS skeleton for light/dark styling based on prefers-color-scheme.",
+      "files": [
+        {
+          "path": "src/styles/openwebf_theme.css",
+          "content": "/* Light theme styles */\n@media (prefers-color-scheme: light) {\n  body {\n    background-color: #ffffff;\n    color: #000000;\n  }\n\n  .card {\n    background-color: #f5f5f5;\n    border: 1px solid #e0e0e0;\n  }\n}\n\n/* Dark theme styles */\n@media (prefers-color-scheme: dark) {\n  body {\n    background-color: #1e1e1e;\n    color: #ffffff;\n  }\n\n  .card {\n    background-color: #2d2d2d;\n    border: 1px solid #3d3d3d;\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "app/theming-matchmedia-listener",
+      "name": "WebF app: matchMedia theme listener",
+      "description": "JS/TS listener for prefers-color-scheme changes (useful for toggling a .dark class).",
+      "files": [
+        {
+          "path": "src/theme/openwebf_theme_listener.ts",
+          "content": "// Check current theme\nconst isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;\nconsole.log(`Current theme: ${isDarkMode ? 'dark' : 'light'}`);\n\n// Listen for theme changes\nwindow\n  .matchMedia('(prefers-color-scheme: dark)')\n  .addEventListener('change', (e) => {\n    if (e.matches) {\n      console.log('Switched to dark mode');\n      document.body.classList.add('dark');\n    } else {\n      console.log('Switched to light mode');\n      document.body.classList.remove('dark');\n    }\n  });\n"
+        }
+      ]
+    },
+    {
+      "id": "app/vitest-config",
+      "name": "WebF app: Vitest config + setup file",
+      "description": "Minimal Vitest config and setup file (install vitest + jsdom in your project).",
+      "files": [
+        {
+          "path": "vitest.config.ts",
+          "content": "import { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  test: {\n    environment: 'jsdom',\n    setupFiles: ['./src/test/setup.ts'],\n  },\n});\n"
+        },
+        {
+          "path": "src/test/setup.ts",
+          "content": "// Example: add DOM matchers if you use @testing-library/jest-dom\n// import '@testing-library/jest-dom';\n"
+        }
+      ]
+    },
+    {
+      "id": "app/react-testing-library-example",
+      "name": "WebF app: React Testing Library example test",
+      "description": "Example React component test (requires react, @testing-library/react, and vitest).",
+      "files": [
+        {
+          "path": "src/App.test.tsx",
+          "content": "import { describe, expect, it } from 'vitest';\nimport { render, screen } from '@testing-library/react';\n\nfunction App() {\n  return <div>Hello OpenWebF</div>;\n}\n\ndescribe('App', () => {\n  it('renders', () => {\n    render(<App />);\n    expect(screen.getByText('Hello OpenWebF')).toBeTruthy();\n  });\n});\n"
+        }
+      ]
+    }
+  ]
+}

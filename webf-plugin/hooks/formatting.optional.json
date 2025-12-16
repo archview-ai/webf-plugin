@@ -1,0 +1,18 @@
+{
+  "description": "Optional formatting hooks (opt-in).",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/format-if-available.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+

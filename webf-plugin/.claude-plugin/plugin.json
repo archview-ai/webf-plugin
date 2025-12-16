@@ -1,0 +1,16 @@
+{
+  "name": "openwebf",
+  "version": "0.2.0",
+  "description": "Developer tools for OpenWebF/WebF: WebF app workflow + Flutter host integration + offline-first OpenWebF docs via MCP.",
+  "author": {
+    "name": "OpenWebF",
+    "url": "https://openwebf.com"
+  },
+  "homepage": "https://openwebf.com/en/docs",
+  "keywords": ["openwebf", "webf", "flutter", "vite", "react", "mcp", "claude-code"],
+  "commands": "./commands/*.md",
+  "agents": "./agents/*.md",
+  "skills": "./skills/*/SKILL.md",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

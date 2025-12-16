@@ -1,0 +1,12 @@
+.DS_Store
+.idea/
+.vscode/
+.docfetch/
+
+# Claude Code / plugin dev
+.claude/
+
+# Build artifacts
+webf-plugin/mcp/node_modules/
+webf-plugin/mcp/dist/*.map
+webf-plugin/mcp/tmp/

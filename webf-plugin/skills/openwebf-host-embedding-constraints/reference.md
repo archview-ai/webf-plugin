@@ -1,0 +1,26 @@
+# Embedding WebF in Flutter: Constraints Playbook
+
+## The core rule
+
+WebF needs bounded constraints. Most “infinite size” issues are caused by placing it inside an unconstrained layout (often a scrollable).
+
+## Safe patterns
+
+- Full-screen embedding (simplest and safest)
+- Wrap with a widget that provides explicit height/width
+- Avoid unbounded constraints from nested scrollables unless you know the layout contract
+
+## Diagnosing common errors
+
+- “RenderBox was not laid out”
+- “BoxConstraints forces an infinite height”
+- “Vertical viewport was given unbounded height”
+
+For each, find the nearest scrollable/unbounded parent and introduce bounds.
+
+## Verification
+
+- No layout exceptions on first build
+- Content viewport matches expected device size
+- Scrolling behavior is intentional (either WebF scrolls, or Flutter scrolls, but not both accidentally)
+

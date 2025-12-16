@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool webf-plugin/.claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool webf-plugin/.mcp.json > /dev/null
+          python3 -m json.tool webf-plugin/hooks/hooks.json > /dev/null
+          python3 -m json.tool webf-plugin/mcp/data/openwebf-docs.json > /dev/null
+          python3 -m json.tool webf-plugin/mcp/data/templates.json > /dev/null
+
+      - name: Check plugin manifest globs
+        run: |
+          python3 webf-plugin/scripts/check-plugin-manifest-globs.py
+          python3 webf-plugin/scripts/check-skills.py
+          python3 webf-plugin/scripts/check-commands-and-agents.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Build MCP server
+        working-directory: webf-plugin/mcp
+        run: |
+          npm ci
+          npm run build
+          npm run self-test
+          npm run mcp:smoke-test
