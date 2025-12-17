@@ -16,7 +16,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. If hot reload (HMR) is the issue, confirm the dev server is configured for network access and HMR websocket is reachable.
 4. Use MCP docs for authoritative steps and known pitfalls; keep changes minimal.
 
-Deep checklists and commands:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)

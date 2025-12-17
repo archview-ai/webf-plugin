@@ -1,6 +1,6 @@
 # MCP Doc Query Recipes (WebF Go)
 
-Use these with `mcp__openwebf__docs_search` when you need authoritative guidance.
+Use these with `/openwebf:docs` (or `mcp__openwebf__docs_search`) when you need authoritative guidance. For the full playbook, see [SKILL.md](SKILL.md).
 
 ## WebF Go
 
@@ -15,4 +15,3 @@ Use these with `mcp__openwebf__docs_search` when you need authoritative guidance
 
 - Query: `Development Workflow Hot Reload`
 - Query: `Reading JS Logs from the Command Line`
-

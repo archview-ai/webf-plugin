@@ -18,6 +18,8 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 
 If the user’s question is specifically about WebF Go connection/log collection (e.g. `devtools://` or `WEBF_NATIVE_LOG`), prefer `openwebf-app-webf-go`.
 
+If the user’s issue is dev server reachability / LAN IP / HMR websocket problems, prefer `openwebf-app-devserver-network`.
+
 More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)

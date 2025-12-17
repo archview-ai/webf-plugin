@@ -1,5 +1,7 @@
 # Theming Playbook (Flutter ↔ WebF)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Strategy
 
 - Prefer the default/automatic synchronization unless you have a strong reason to override.
@@ -16,4 +18,3 @@
 - Theme changes reflect immediately in WebF
 - No flicker on startup (avoid late theme application)
 - Dark mode assets and contrast are correct
-

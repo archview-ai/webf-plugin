@@ -14,7 +14,7 @@
 
 1. 在仓库根目录启动 Claude Code。
 2. 添加 marketplace：
-   - `/plugin marketplace add .`
+   - `/plugin marketplace add ./`
 3. 安装插件：
    - `/plugin install openwebf@openwebf`
 
@@ -40,6 +40,7 @@
 - `host-add-webf`、`host-embedding`、`host-hybrid-routing`、`host-theming`、`host-caching`、`host-performance`
 - `bridge-module`、`hybrid-ui`
 - `security-review`、`store-guidelines`、`release-check`
+- `docs-update`（维护者）：刷新内置离线文档快照
 
 ## 模板目录（Template catalog）
 
@@ -89,6 +90,16 @@
 - 远程 bundle 不更新：使用 `/openwebf:host-caching`，明确设置 `HttpCacheMode`，并采用 cache-busting/版本化 + 回滚策略。
 - 首屏慢/LCP 慢：使用 `/openwebf:host-performance`，接入 FP/FCP/LCP 回调，并用 `dumpLoadingState` 做诊断。
 
+## 维护者（Maintainers）
+
+- 校验 manifests：
+  - `claude plugin validate .`
+  - `claude plugin validate webf-plugin`
+- 运行文档/清单检查脚本：
+  - `python3 webf-plugin/scripts/check-plugin-manifest-globs.py`
+  - `python3 webf-plugin/scripts/check-commands-and-agents.py`
+  - `python3 webf-plugin/scripts/check-skills.py`
+
 ## MCP（离线文档）
 
 插件内置一个名为 `openwebf` 的 MCP Server，配置在 `webf-plugin/.mcp.json`。
@@ -98,8 +109,12 @@
 
 ### 更新文档快照（维护者）
 
-- 离线方式（推荐）：`python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
-- 在线方式（需要网络）：`python3 webf-plugin/mcp/scripts/update-docs.py`
+- 离线方式（推荐）：
+  - `python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
+  - 或：`cd webf-plugin/mcp && npm run docs:build-from-docfetch`
+- 在线方式（需要网络）：
+  - `python3 webf-plugin/mcp/scripts/update-docs.py`
+  - 或：`cd webf-plugin/mcp && npm run docs:update`
 - 验证：`cd webf-plugin/mcp && npm run self-test`
 
 ### 重新构建 MCP Server Bundle（维护者）
@@ -112,4 +127,3 @@
 ### 发布清单（维护者）
 
 见 `webf-plugin/RELEASE.md`。
-

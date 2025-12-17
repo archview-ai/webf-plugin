@@ -1,5 +1,7 @@
 # WebFControllerManager Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## When to use a controller manager
 
 Use a manager when controller lifecycle and reuse matter:
@@ -24,4 +26,3 @@ Use a manager when controller lifecycle and reuse matter:
 
 - Creating controllers inside build methods unintentionally
 - Reusing controllers across incompatible routes without resetting state
-

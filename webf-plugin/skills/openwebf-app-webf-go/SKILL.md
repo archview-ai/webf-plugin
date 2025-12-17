@@ -13,7 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. Use the bundled OpenWebF docs via MCP to confirm exact steps and platform details.
 4. Keep fixes minimal and reversible; prefer checklist-driven debugging.
 
-For advanced usage and troubleshooting, see:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)

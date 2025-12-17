@@ -17,6 +17,8 @@ Prefer:
 
 If this umbrella Skill is active, route to the most relevant focused security Skill based on trigger terms (“untrusted content”, “XSS”, “App Store/Play Store”). Do not modify files by default; provide findings and prioritized remediation.
 
+If repo context is missing, start with `/openwebf:doctor` and then route to the focused Skill.
+
 ## Examples
 
 - “Audit this app for risks related to remote updates and App Store compliance.”

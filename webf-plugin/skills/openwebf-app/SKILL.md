@@ -21,6 +21,8 @@ If this umbrella Skill is active, immediately route to the most relevant focused
 
 Keep changes minimal and ask one clarifying question when the request spans multiple areas.
 
+If repo context is missing, start with `/openwebf:doctor` and then route to the focused Skill that best matches the user’s trigger terms.
+
 ## Examples
 
 - “Set up Vitest in this WebF app project and add one unit test and one component test.”

@@ -1,5 +1,7 @@
 # Caching Playbook (WebF)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Define target behavior
 
 - Dev: prefer predictable freshness (often disable caching or use aggressive cache-busting).
@@ -18,4 +20,3 @@
 - Confirm which URL is being loaded (and whether it’s versioned).
 - Inspect CDN and response headers.
 - Verify whether WebF cache is being cleared between tests.
-

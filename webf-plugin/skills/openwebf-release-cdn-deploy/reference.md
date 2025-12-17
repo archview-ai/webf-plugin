@@ -1,5 +1,7 @@
 # CDN Deployment Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Build
 
 - Produce a production build (e.g. `npm run build`).
@@ -21,4 +23,3 @@
 
 - Error tracking and logs
 - Analytics for bundle versions
-

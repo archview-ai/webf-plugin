@@ -16,6 +16,8 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
    - split bundles and monitor size
 4. Use MCP docs for recommended practices and code snippets.
 
+If the user’s question is primarily about host-side FP/FCP/LCP wiring or `dumpLoadingState`, prefer `openwebf-host-performance-metrics`.
+
 More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)

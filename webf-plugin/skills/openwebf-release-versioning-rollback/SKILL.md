@@ -13,8 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. Define rollback: how to revert quickly without breaking clients.
 4. Use MCP docs (“Deploying Updates”, “Cache Management”, “Progressive Rollout”) as the baseline.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

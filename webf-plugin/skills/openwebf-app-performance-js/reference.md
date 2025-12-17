@@ -1,5 +1,7 @@
 # JS Performance Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Measurement first
 
 - Prefer production builds for profiling.
@@ -18,4 +20,3 @@
 - Use CSS transforms for animations.
 - Debounce expensive operations.
 - Monitor bundle size and use code splitting.
-

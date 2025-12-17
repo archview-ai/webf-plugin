@@ -18,3 +18,5 @@ Responsibilities:
 Guidelines:
 - Use MCP docs tools for authoritative deployment/caching/store guidance.
 - Prefer explicit version pins and safe progressive rollout strategies.
+
+When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.

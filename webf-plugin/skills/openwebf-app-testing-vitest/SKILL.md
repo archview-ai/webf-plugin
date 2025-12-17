@@ -18,8 +18,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__project_detec
    - `app/vitest-config`
    - `app/react-testing-library-example`
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

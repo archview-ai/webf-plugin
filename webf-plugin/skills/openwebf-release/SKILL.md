@@ -16,6 +16,8 @@ Prefer:
 
 If this umbrella Skill is active, route to the appropriate focused release Skill based on trigger terms (CDN/provider vs versioning/rollback/rollout). Ensure store compliance when remote updates are involved.
 
+If repo context is missing, start with `/openwebf:doctor` and then route to the focused Skill.
+
 ## Examples
 
 - “Design a rollout and rollback plan for CDN-hosted WebF assets with cache-busting.”

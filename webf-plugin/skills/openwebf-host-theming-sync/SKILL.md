@@ -19,8 +19,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
    - `app/theming-prefers-color-scheme-css`
    - `app/theming-matchmedia-listener`
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

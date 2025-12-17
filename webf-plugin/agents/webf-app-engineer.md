@@ -16,3 +16,5 @@ Guidelines:
 - Make minimal, focused changes.
 - Favor maintainable project structure, clear scripts, and good testing patterns.
 - When suggesting deployment, include cache headers + versioning + rollback strategy.
+
+When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.

@@ -18,7 +18,7 @@ allowed-tools: Read, Grep, Glob, mcp__openwebf__docs_search, mcp__openwebf__docs
 
 If the user is primarily asking about store policy/compliance for remote updates, prefer `openwebf-security-store-guidelines`.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)

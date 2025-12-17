@@ -11,13 +11,13 @@ Help the user establish an efficient day-to-day workflow for WebF app developmen
 ## Steps
 
 1. If the user passed `$ARGUMENTS`, treat it as the directory to inspect; otherwise use the current working directory.
-2. Call `mcp__openwebf__docs_search` for “Development Workflow” and “Debugging and Performance”.
-2. Provide a concise workflow:
+1. Call `mcp__openwebf__docs_search` for “Development Workflow” and “Debugging and Performance”.
+1. Provide a concise workflow:
    - Run dev server (Vite)
    - Load in WebF Go
    - Use Chrome DevTools for DOM/console
    - Collect logs via platform-specific instructions when needed
-3. Provide troubleshooting checklist:
+1. Provide troubleshooting checklist:
    - Dev server reachable
    - WebF Go URL correct
    - Caching disabled or cache-busting in dev

@@ -1,5 +1,7 @@
 # XSS & Sanitization Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## What to look for
 
 - Rendering untrusted HTML strings directly
@@ -18,4 +20,3 @@
 - Can the user influence it?
 - Is there sanitization/escaping at the boundary?
 - Are URL parameters validated?
-

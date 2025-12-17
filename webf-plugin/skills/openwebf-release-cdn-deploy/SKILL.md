@@ -13,7 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. Use MCP docs for recommended deployment and cache header guidance.
 4. Provide a verification checklist and monitoring hooks.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)

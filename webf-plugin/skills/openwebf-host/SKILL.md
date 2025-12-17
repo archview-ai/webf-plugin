@@ -30,6 +30,8 @@ If this umbrella Skill is active, route to the most relevant focused Skill using
 
 Keep fixes minimal, explain tradeoffs, and confirm store compliance when remote updates are involved.
 
+If repo context is missing, start with `/openwebf:doctor` (optionally with a path) and then route to the focused Skill.
+
 ## Examples
 
 - “Add WebF to this Flutter app and load a remote bundle with a safe caching strategy.”

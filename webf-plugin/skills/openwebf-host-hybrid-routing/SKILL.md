@@ -13,8 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__project_profi
 3. Use MCP docs for recommended patterns and constraints.
 4. Offer the routing scaffold template when appropriate (`routing/go-router-webfsubview`).
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

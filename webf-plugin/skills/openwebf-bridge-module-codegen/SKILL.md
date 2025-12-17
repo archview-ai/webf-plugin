@@ -18,8 +18,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. Add guardrails: availability checks, permission handling, explicit errors.
 4. Use MCP docs for authoritative steps and templates for scaffolding.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

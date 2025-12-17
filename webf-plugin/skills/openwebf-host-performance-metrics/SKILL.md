@@ -16,8 +16,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__project_profi
    - `perf/loadingstate-dump`
    - `perf/lcp-content-verification`
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

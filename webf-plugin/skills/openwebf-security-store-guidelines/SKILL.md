@@ -13,8 +13,7 @@ allowed-tools: Read, Grep, Glob, mcp__openwebf__docs_search, mcp__openwebf__docs
 3. Provide a compliant rollout/rollback strategy and the risks to watch.
 4. Do not modify code by default; produce a clear checklist and next steps.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

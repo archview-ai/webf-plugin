@@ -11,8 +11,8 @@ Help ensure a WebF-based Flutter app complies with store policies.
 ## Steps
 
 1. If the user passed `$ARGUMENTS`, treat it as the directory to inspect; otherwise use the current working directory.
-2. Call `mcp__openwebf__docs_search` for “Store Guidelines”.
-2. Summarize:
+1. Call `mcp__openwebf__docs_search` for “Store Guidelines”.
+1. Summarize:
    - What is allowed to update remotely vs what must be in the binary
    - Common rejection causes
-3. Provide a “ship checklist” tailored to the user’s update strategy (remote bundles, feature flags, etc.).
+1. Provide a “ship checklist” tailored to the user’s update strategy (remote bundles, feature flags, etc.).

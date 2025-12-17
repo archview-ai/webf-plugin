@@ -13,8 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__docs_search, 
 3. Recommend the minimal constraint fix (bounded height/width), preferring full-screen embedding when possible.
 4. Use MCP docs for official embedding guidance and common pitfalls.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

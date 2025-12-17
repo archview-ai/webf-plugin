@@ -1,5 +1,7 @@
 # Bridge Module Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Design principles
 
 - Minimal API surface
@@ -25,4 +27,3 @@
 
 - Batch calls when possible
 - Avoid chatty APIs across the bridge
-

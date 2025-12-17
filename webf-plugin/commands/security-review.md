@@ -11,12 +11,12 @@ Perform a security-focused review of a WebF app + Flutter host setup.
 ## Steps
 
 1. If the user passed `$ARGUMENTS`, treat it as the directory to inspect; otherwise use the current working directory.
-2. Call `mcp__openwebf__docs_search` for “Security” and summarize the highest-impact guidance.
-2. Ask the user:
+1. Call `mcp__openwebf__docs_search` for “Security” and summarize the highest-impact guidance.
+1. Ask the user:
    - Do you load remote content? From where?
    - Do you use native plugins/bridge modules?
    - Any authentication / API keys in the WebF app?
-3. Provide a checklist:
+1. Provide a checklist:
    - Never load untrusted content
    - Vet native plugins (source review + permissions)
    - Sanitize any HTML strings (avoid XSS)

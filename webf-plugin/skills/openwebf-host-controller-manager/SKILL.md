@@ -16,8 +16,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__project_profi
 3. Use MCP docs to confirm best practices and safe defaults.
 4. Provide minimal code changes and verification steps.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

@@ -1,5 +1,7 @@
 # Dev Server / HMR / Device Reachability Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## First questions to ask
 
 - What platform is loading the URL (WebF Go desktop, iOS, Android)?
@@ -34,4 +36,3 @@
 ## When to hand off
 
 - If the URL loads in a mobile browser on the same device but fails only in WebF Go, use the WebF Go Dev Loop Skill for platform-specific tips.
-

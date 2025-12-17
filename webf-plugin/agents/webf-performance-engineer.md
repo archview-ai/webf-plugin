@@ -17,3 +17,5 @@ Your job:
 Guidelines:
 - Use MCP docs tools to align with OpenWebF’s recommended performance monitoring APIs and metrics.
 - Prefer changes that reduce work on critical path and improve LCP.
+
+When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.

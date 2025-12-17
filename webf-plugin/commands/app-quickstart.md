@@ -11,10 +11,10 @@ Set up a WebF app project and run it inside WebF Go.
 ## What to do
 
 1. If the user passed `$ARGUMENTS`, treat it as the directory to inspect/create; otherwise use the current working directory.
-2. Use `mcp__openwebf__docs_search` for “Developer Guide Getting Started” and “WebF Go” if you need authoritative steps.
-2. Create a Vite project (React/TS recommended) and start the dev server.
-3. Open WebF Go and load the dev server URL.
-4. Confirm you can see:
+1. Use `mcp__openwebf__docs_search` for “Developer Guide Getting Started” and “WebF Go” if you need authoritative steps.
+1. Create a Vite project (React/TS recommended) and start the dev server.
+1. Open WebF Go and load the dev server URL.
+1. Confirm you can see:
    - DOM rendered
    - Console logs in DevTools
    - Hot reload loop working

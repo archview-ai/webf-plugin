@@ -14,8 +14,7 @@ allowed-tools: Read, Grep, Glob, mcp__openwebf__docs_search, mcp__openwebf__docs
 4. Use MCP docs (“Security > Prevent XSS / Sanitize HTML / Validate Input”) to anchor recommendations.
 5. Provide fixes as minimal, concrete suggestions; do not modify files by default.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)
-

@@ -1,5 +1,7 @@
 # Performance Monitoring Playbook (Flutter Host)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## What to capture
 
 - First paint / first contentful paint signals (as available)
@@ -23,4 +25,3 @@
 - Use async rendering where supported
 - Minimize native binding calls
 - Move heavy UI to native/hybrid where appropriate
-

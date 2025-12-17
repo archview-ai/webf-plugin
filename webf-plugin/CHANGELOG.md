@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Docs: expanded maintainer workflows and cross-links.
+
 ## 0.2.0
 
 - Added `/openwebf:help` and `/openwebf:init` entrypoints.

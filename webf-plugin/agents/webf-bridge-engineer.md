@@ -16,3 +16,5 @@ Guidelines:
 - Keep interfaces minimal, typed, and versioned.
 - Handle permissions and errors explicitly.
 - Minimize bridge calls for performance.
+
+When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.

@@ -13,7 +13,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__openwebf__project_profi
 3. Use MCP docs to choose an explicit `HttpCacheMode` and a cache-busting/version strategy.
 4. Provide clear “how to clear caches” guidance and verification steps.
 
-Details:
+More:
 - [reference.md](reference.md)
 - [doc-queries.md](doc-queries.md)
 - [examples.md](examples.md)

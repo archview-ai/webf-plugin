@@ -4,6 +4,10 @@ This repo ships a Claude Code marketplace (`.claude-plugin/marketplace.json`) co
 
 ## 1) Validate + test (required)
 
+- Run doc sanity checks:
+  - `python3 webf-plugin/scripts/check-plugin-manifest-globs.py`
+  - `python3 webf-plugin/scripts/check-commands-and-agents.py`
+  - `python3 webf-plugin/scripts/check-skills.py`
 - Validate manifests:
   - `claude plugin validate .`
   - `claude plugin validate webf-plugin`
@@ -17,8 +21,10 @@ This repo ships a Claude Code marketplace (`.claude-plugin/marketplace.json`) co
 
 - Offline (preferred for this repo):
   - `python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
+  - Or: `cd webf-plugin/mcp && npm run docs:build-from-docfetch`
 - Online (requires network):
   - `python3 webf-plugin/mcp/scripts/update-docs.py`
+  - Or: `cd webf-plugin/mcp && npm run docs:update`
 
 Then re-run:
 - `cd webf-plugin/mcp && npm run self-test && npm run mcp:smoke-test`
@@ -27,6 +33,7 @@ Then re-run:
 
 - `webf-plugin/.claude-plugin/plugin.json` (`version`)
 - `webf-plugin/mcp/src/server.ts` (MCP server version)
+  - Keep these in sync.
 
 Then rebuild:
 - `cd webf-plugin/mcp && npm run build`

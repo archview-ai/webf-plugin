@@ -1,5 +1,7 @@
 # WebFBundle Playbook (Flutter Host)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Step 0: Decide the loading mode
 
 Pick explicitly based on your needs:
@@ -35,4 +37,3 @@ Pick explicitly based on your needs:
 - Remote loads HTML but subresources fail (headers/CORS/mixed content)
 - Mobile devices can’t reach dev server (network/IP/`--host`)
 - Stale remote content due to caching strategy
-

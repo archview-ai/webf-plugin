@@ -1,5 +1,7 @@
 # Debugging Playbook (WebF App)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Baseline workflow
 
 - Confirm the app actually loads the intended URL/build.
@@ -23,4 +25,3 @@
 - Use descriptive console logs around key lifecycle points.
 - Use `debugger` sparingly; prefer logs and breakpoints when possible.
 - Inspect component state and props in a small, isolated reproduction.
-

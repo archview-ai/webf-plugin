@@ -1,5 +1,7 @@
 # Store Guidelines Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## What to clarify
 
 - Are you shipping remote-updatable bundles?
@@ -18,4 +20,3 @@
 
 - A written policy for what can change remotely
 - A release process with verification and rollback steps
-

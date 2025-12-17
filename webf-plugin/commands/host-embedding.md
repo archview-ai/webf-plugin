@@ -11,10 +11,10 @@ Help the user embed WebF correctly in the widget tree and avoid layout pitfalls.
 ## Steps
 
 1. If the user passed `$ARGUMENTS`, treat it as the directory to inspect; otherwise use the current working directory.
-2. Call `mcp__openwebf__docs_search` for “Embedding WebF in Flutter”.
-2. Cover:
+1. Call `mcp__openwebf__docs_search` for “Embedding WebF in Flutter”.
+1. Cover:
    - Full-screen (recommended) vs partial screen usage
    - Constraints and sizing patterns
    - “Inside scrollable” gotchas
    - Viewport sizing considerations for WebF apps
-3. If the user shares their layout code, suggest minimal changes to fix constraints issues.
+1. If the user shares their layout code, suggest minimal changes to fix constraints issues.

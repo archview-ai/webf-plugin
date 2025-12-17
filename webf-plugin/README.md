@@ -14,7 +14,7 @@ Developer tools for OpenWebF/WebF projects (supports both tracks):
 
 1. Start Claude Code in the repo root.
 2. Add the marketplace:
-   - `/plugin marketplace add .`
+   - `/plugin marketplace add ./`
 3. Install the plugin:
    - `/plugin install openwebf@openwebf`
 
@@ -40,6 +40,7 @@ Developer tools for OpenWebF/WebF projects (supports both tracks):
 - `host-add-webf`, `host-embedding`, `host-hybrid-routing`, `host-theming`, `host-caching`, `host-performance`
 - `bridge-module`, `hybrid-ui`
 - `security-review`, `store-guidelines`, `release-check`
+- `docs-update` (maintainers): refresh the bundled docs snapshot
 
 ## Template catalog
 
@@ -83,6 +84,16 @@ Use `/openwebf:help` to browse templates, or `/openwebf:init` to apply them as p
 - Remote bundles not updating: use `/openwebf:host-caching`, set `HttpCacheMode` intentionally, and adopt cache-busting/versioning + rollback.
 - Slow first render / slow LCP: use `/openwebf:host-performance`, wire FP/FCP/LCP callbacks, and use `dumpLoadingState` to diagnose.
 
+## Maintainers
+
+- Validate manifests:
+  - `claude plugin validate .`
+  - `claude plugin validate webf-plugin`
+- Run doc checks:
+  - `python3 webf-plugin/scripts/check-plugin-manifest-globs.py`
+  - `python3 webf-plugin/scripts/check-commands-and-agents.py`
+  - `python3 webf-plugin/scripts/check-skills.py`
+
 ## MCP (offline docs)
 
 The plugin ships an MCP server named `openwebf` configured in `webf-plugin/.mcp.json`.
@@ -92,9 +103,13 @@ The plugin ships an MCP server named `openwebf` configured in `webf-plugin/.mcp.
 
 ### Update docs snapshot (maintainers)
 
-- Offline (preferred for this repo): `python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
-- Online (requires network): `python3 webf-plugin/mcp/scripts/update-docs.py`
-- `cd webf-plugin/mcp && npm run self-test`
+- Offline (preferred for this repo):
+  - `python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
+  - Or: `cd webf-plugin/mcp && npm run docs:build-from-docfetch`
+- Online (requires network):
+  - `python3 webf-plugin/mcp/scripts/update-docs.py`
+  - Or: `cd webf-plugin/mcp && npm run docs:update`
+- Verify: `cd webf-plugin/mcp && npm run self-test`
 
 ### Rebuild MCP server bundle (maintainers)
 

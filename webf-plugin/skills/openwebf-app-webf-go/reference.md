@@ -1,5 +1,7 @@
 # WebF Go Playbook (App Dev)
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Fast path (Vite → WebF Go)
 
 1. Create and run a Vite app:
@@ -79,4 +81,3 @@ Some features may require HTTPS in dev.
 
 - Validate on a production build when measuring.
 - Add lightweight `performance.mark/measure` around suspected hot paths.
-

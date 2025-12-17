@@ -1,5 +1,7 @@
 # WebF App Testing Playbook
 
+Companion notes for this Skill. Start with [SKILL.md](SKILL.md) for the workflow; see [doc-queries.md](doc-queries.md) and [examples.md](examples.md) for quick entry points.
+
 ## Setup goals
 
 - Fast feedback (unit + component tests)
@@ -30,4 +32,3 @@ Then tailor:
 - Over-mocking implementation details instead of behavior
 - Flaky async tests (missing `await`/`findBy*`)
 - Global state leakage between tests
-
