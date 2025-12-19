@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-This repo is a Claude Code plugin marketplace containing the `openwebf` plugin.
+This repo is an open-source, self-hosted Claude Code marketplace containing the `webf` plugin (install from a local path or directly from GitHub).
 
 ## Install
 
@@ -12,31 +12,35 @@ This repo is a Claude Code plugin marketplace containing the `openwebf` plugin.
 2. Add the marketplace:
    - `/plugin marketplace add ./`
 3. Install the plugin:
-   - `/plugin install openwebf@openwebf`
+   - `/plugin install webf@openwebf`
 4. Start here:
-   - `/openwebf:help`
+   - `/webf:help`
 
-### GitHub marketplace
+### GitHub repo (recommended)
 
-1. Publish this repo to GitHub.
-2. Add the marketplace:
+1. Publish (or fork) this repo on GitHub.
+2. Add the repo as a marketplace source and install the plugin:
    - `/plugin marketplace add <owner>/<repo>`
-3. Install the plugin:
-   - `/plugin install openwebf@openwebf`
+   - `/plugin install webf@openwebf`
+
+## Migration (old `openwebf` plugin)
+
+- `0.3.0` renamed the plugin from `openwebf` → `webf`.
+- Slash commands changed from `/openwebf:*` → `/webf:*`.
+- If you previously installed `openwebf@openwebf`, uninstall it and install `webf@openwebf`, then restart Claude Code.
+
+## Docs
+
+- Plugin overview: [webf-plugin/README.md](webf-plugin/README.md) / [webf-plugin/README.zh-CN.md](webf-plugin/README.zh-CN.md)
+- Full guide: [webf-plugin/DOCUMENTATION.md](webf-plugin/DOCUMENTATION.md) / [webf-plugin/DOCUMENTATION.zh-CN.md](webf-plugin/DOCUMENTATION.zh-CN.md)
+- Maintainers / release: [webf-plugin/RELEASE.md](webf-plugin/RELEASE.md)
+- Changelog: [webf-plugin/CHANGELOG.md](webf-plugin/CHANGELOG.md)
 
 ## Repo layout
 
 - Marketplace manifest: `.claude-plugin/marketplace.json`
 - Plugin source: `webf-plugin/`
-  - Docs: `webf-plugin/README.md`
-  - Release checklist: `webf-plugin/RELEASE.md`
 
 ## Maintainers
 
-- Validate manifests:
-  - `claude plugin validate .`
-  - `claude plugin validate webf-plugin`
-- Run doc checks:
-  - `python3 webf-plugin/scripts/check-plugin-manifest-globs.py`
-  - `python3 webf-plugin/scripts/check-commands-and-agents.py`
-  - `python3 webf-plugin/scripts/check-skills.py`
+See [webf-plugin/RELEASE.md](webf-plugin/RELEASE.md).

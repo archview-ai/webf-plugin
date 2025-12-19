@@ -1,129 +1,72 @@
-# `openwebf`（Claude Code 插件）
+# `webf`（Claude Code 插件）
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-为 OpenWebF/WebF 项目提供开发者工具（同时支持两条路线）：
+面向 OpenWebF/WebF 项目的开发者工具：WebF App 工作流 + Flutter Host 集成 + 离线文档/模板。
 
-- WebF App 工作流（WebF Go + Vite/React/TS、测试、部署）
-- Flutter Host 集成（嵌入、Bundle、Hybrid Routing、缓存/主题/性能）
-- 通过内置 MCP Server 提供离线优先的 OpenWebF 文档 + 模板
+## 从这里开始
+
+- `/webf:help`（推荐入口）
+- `/webf:init`（引导式初始化 + 可选模板）
+- `/webf:doctor`（仓库诊断 + 下一步建议）
+- `/webf:docs <query>`（离线文档搜索）
 
 ## 安装
 
 ### 本地开发（本仓库）
 
 1. 在仓库根目录启动 Claude Code。
-2. 添加 marketplace：
-   - `/plugin marketplace add ./`
-3. 安装插件：
-   - `/plugin install openwebf@openwebf`
+2. 添加 marketplace：`/plugin marketplace add ./`
+3. 安装插件：`/plugin install webf@openwebf`
 
-### GitHub marketplace（推荐）
+### 从 GitHub 安装（推荐）
 
-- 将本仓库发布到 GitHub 后：
+- 将本仓库发布（或 fork）到 GitHub 后：
   - `/plugin marketplace add <owner>/<repo>`
-  - `/plugin install openwebf@openwebf`
+- `/plugin install webf@openwebf`
 
-## 快速开始
+## 能做什么
 
-- `/openwebf:help`（入口）
-- `/openwebf:init`（引导式初始化 + 可选脚手架）
-- `/openwebf:doctor`（诊断仓库 + 推荐下一步）
-- `/openwebf:docs webf bundle loading modes`（离线文档搜索）
+- WebF App 工作流：Vite/React/TS + WebF Go、测试、CDN 部署
+- Flutter Host 集成：嵌入、`WebFBundle` 加载、路由、主题、缓存、性能指标
+- Bridge modules + Hybrid UI 组件
+- 发布与合规清单（缓存/版本化/回滚 + 商店指南）
+- 通过内置 MCP Server 提供离线优先的 OpenWebF 文档 + 模板
 
-## Commands
+## 命令集
 
-- `doctor`：检测项目类型 + 建议下一步
-- `docs`：离线 OpenWebF 文档搜索（MCP）
-- `help`、`init`
-- `app-quickstart`、`app-dev-workflow`、`app-testing`、`app-deploy-assets`
-- `host-add-webf`、`host-embedding`、`host-hybrid-routing`、`host-theming`、`host-caching`、`host-performance`
-- `bridge-module`、`hybrid-ui`
-- `security-review`、`store-guidelines`、`release-check`
-- `docs-update`（维护者）：刷新内置离线文档快照
+入口：`help`、`init`、`doctor`、`docs`
 
-## 模板目录（Template catalog）
+WebF App：`app-quickstart`、`app-dev-workflow`、`app-testing`、`app-deploy-assets`
 
-使用 `/openwebf:help` 浏览模板，或使用 `/openwebf:init` 按项目类型应用模板。
+Flutter Host：`host-add-webf`、`host-embedding`、`host-hybrid-routing`、`host-theming`、`host-caching`、`host-performance`
 
-### Flutter Host（`host/*`）
+Bridge / Hybrid UI：`bridge-module`、`hybrid-ui`
 
-- `host/controller-manager-init`
-- `host/prerender-controller`
-- `host/webf-from-controllername`
-- `host/http-cache-mode`
-- `host/theme-sync-materialapp`
+发布 / 安全：`security-review`、`store-guidelines`、`release-check`
 
-### Routing（`routing/*`）
+维护者：`docs-update`（刷新内置离线文档快照）
 
-- `routing/go-router-webfsubview`
+## Templates（模板）
 
-### Performance（`perf/*`）
+插件内置模板按前缀分组：`host/*`、`routing/*`、`perf/*`、`bridge-module/*`、`hybrid-ui/*`、`app/*`。
 
-- `perf/loading-state-events`
-- `perf/loadingstate-dump`
-- `perf/lcp-content-verification`
+在 Claude Code 中浏览/应用模板：
 
-### Bridge modules（`bridge-module/*`）
+- `/webf:help`
+- `/webf:init`
 
-- `bridge-module/typescript-module-dts`
-- `bridge-module/dart-webfbasemodule`
-- `bridge-module/module-registration`
-- `bridge-module/module-codegen-commands`
+完整目录见：[DOCUMENTATION.zh-CN.md](DOCUMENTATION.zh-CN.md)。
 
-### Hybrid UI（`hybrid-ui/*`）
+## 文档
 
-- `hybrid-ui/widgetelement`
-- `hybrid-ui/children-single`
-- `hybrid-ui/children-multiple`
+- 详细指南：[DOCUMENTATION.md](DOCUMENTATION.md) / [DOCUMENTATION.zh-CN.md](DOCUMENTATION.zh-CN.md)
+- 变更记录：[CHANGELOG.md](CHANGELOG.md)
+- 维护者 + 发布清单：[RELEASE.md](RELEASE.md)
 
-### WebF App（`app/*`）
+## 排障
 
-- `app/theming-prefers-color-scheme-css`
-- `app/theming-matchmedia-listener`
-- `app/vitest-config`
-- `app/react-testing-library-example`
-
-## 排障（Troubleshooting）
-
-- WebF 放在 scrollable/layout 里报错：使用 `/openwebf:host-embedding`，并确保约束是有界的（全屏最安全）。
-- 远程 bundle 不更新：使用 `/openwebf:host-caching`，明确设置 `HttpCacheMode`，并采用 cache-busting/版本化 + 回滚策略。
-- 首屏慢/LCP 慢：使用 `/openwebf:host-performance`，接入 FP/FCP/LCP 回调，并用 `dumpLoadingState` 做诊断。
-
-## 维护者（Maintainers）
-
-- 校验 manifests：
-  - `claude plugin validate .`
-  - `claude plugin validate webf-plugin`
-- 运行文档/清单检查脚本：
-  - `python3 webf-plugin/scripts/check-plugin-manifest-globs.py`
-  - `python3 webf-plugin/scripts/check-commands-and-agents.py`
-  - `python3 webf-plugin/scripts/check-skills.py`
-
-## MCP（离线文档）
-
-插件内置一个名为 `openwebf` 的 MCP Server，配置在 `webf-plugin/.mcp.json`。
-
-- 文档快照：`webf-plugin/mcp/data/openwebf-docs.json`
-- 模板：`webf-plugin/mcp/data/templates.json`
-
-### 更新文档快照（维护者）
-
-- 离线方式（推荐）：
-  - `python3 webf-plugin/mcp/scripts/update-docs.py --from-dir .docfetch`
-  - 或：`cd webf-plugin/mcp && npm run docs:build-from-docfetch`
-- 在线方式（需要网络）：
-  - `python3 webf-plugin/mcp/scripts/update-docs.py`
-  - 或：`cd webf-plugin/mcp && npm run docs:update`
-- 验证：`cd webf-plugin/mcp && npm run self-test`
-
-### 重新构建 MCP Server Bundle（维护者）
-
-- `cd webf-plugin/mcp`
-- `npm ci`
-- `npm run build`
-  - 同时运行：`npm run self-test && npm run mcp:smoke-test`
-
-### 发布清单（维护者）
-
-见 `webf-plugin/RELEASE.md`。
+- 命令是 `/webf:*`（不是单独的 `webf` CLI 命令）。
+- 如果你之前安装的是 `openwebf@openwebf`，请卸载并安装 `webf@openwebf`（命令从 `/openwebf:*` 迁移到 `/webf:*`）。
+- 安装/更新后如果命令未出现，请重启 Claude Code。
+- 不确定下一步做什么时，先跑 `/webf:doctor`。

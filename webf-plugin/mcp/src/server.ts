@@ -24,7 +24,7 @@ if (!templatesPath) {
 const docsStore = DocsStore.loadFromFile(docsPath);
 const templatesStore = TemplatesStore.loadFromFile(templatesPath);
 
-const server = new Server({ name: "openwebf", version: "0.2.0" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "openwebf", version: "0.3.0" }, { capabilities: { tools: {} } });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => {
   return {
@@ -314,7 +314,7 @@ function buildChecks(type: string) {
         testing: ["Add Vitest unit tests for business logic", "Add React Testing Library component tests", "Mock network calls"],
         deployment: ["Build static assets (e.g., Vite build)", "Deploy to CDN with proper cache headers", "Implement versioning + rollback strategy"],
       },
-      nextCommands: ["/openwebf:app-dev-workflow", "/openwebf:app-testing", "/openwebf:app-deploy-assets", "/openwebf:bridge-module"],
+      nextCommands: ["/webf:app-dev-workflow", "/webf:app-testing", "/webf:app-deploy-assets", "/webf:bridge-module"],
     };
   }
 
@@ -332,7 +332,7 @@ function buildChecks(type: string) {
         performance: ["Wire FP/FCP/LCP listeners", "Use dumpLoadingState for detailed analysis", "Minimize native binding calls"],
         compliance: ["Review iOS and Play policies for interpreter/updates", "Avoid loading untrusted remote content"],
       },
-      nextCommands: ["/openwebf:host-add-webf", "/openwebf:host-embedding", "/openwebf:host-caching", "/openwebf:host-performance"],
+      nextCommands: ["/webf:host-add-webf", "/webf:host-embedding", "/webf:host-caching", "/webf:host-performance"],
     };
   }
 
@@ -343,13 +343,13 @@ function buildChecks(type: string) {
         repo: ["Decide ownership boundaries between webf-app and flutter-host", "Pin compatible versions"],
         release: ["Coordinate asset CDN versioning with host release", "Plan rollback across both layers"],
       },
-      nextCommands: ["/openwebf:doctor", "/openwebf:bridge-module", "/openwebf:release-check"],
+      nextCommands: ["/webf:doctor", "/webf:bridge-module", "/webf:release-check"],
     };
   }
 
   return {
     ...common,
-    checklists: { unknown: ["Run /openwebf:doctor", "Use /openwebf:docs to explore OpenWebF docs"] },
-    nextCommands: ["/openwebf:doctor", "/openwebf:docs"],
+    checklists: { unknown: ["Run /webf:doctor", "Use /webf:docs to explore OpenWebF docs"] },
+    nextCommands: ["/webf:doctor", "/webf:docs"],
   };
 }

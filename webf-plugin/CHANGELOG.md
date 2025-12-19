@@ -2,11 +2,17 @@
 
 ## Unreleased
 
-- Docs: expanded maintainer workflows and cross-links.
+- (none)
+
+## 0.3.0
+
+- Breaking: plugin renamed to `webf`; slash commands are now `/webf:*` (previously `/openwebf:*`).
+  - Install is now `webf@openwebf` (previously `openwebf@openwebf`).
+- Docs: consolidated plugin documentation and cross-links.
 
 ## 0.2.0
 
-- Added `/openwebf:help` and `/openwebf:init` entrypoints.
+- Added `help` and `init` entrypoints.
 - Improved command UX: argument hints for all commands; more project-aware flows.
 - Expanded MCP tooling:
   - `docs_get_page`, `docs_related`, and richer `docs_search` filters.

@@ -29,7 +29,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
       title: "Establish a baseline Flutter host integration",
       rationale: "Controller lifecycle, bundle loading, and routing patterns are the foundation for a stable OpenWebF host.",
       severity: "quick-win",
-      nextCommands: ["/openwebf:host-add-webf", "/openwebf:host-embedding"],
+      nextCommands: ["/webf:host-add-webf", "/webf:host-embedding"],
       templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("host/") || t.id.startsWith("routing/")),
       docsQueries: ["WebFControllerManager", "WebFBundle", "Embedding WebF", "Hybrid Routing"],
     });
@@ -40,7 +40,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
         title: "Choose an explicit HTTP caching strategy",
         rationale: "Caching and cache-busting are the most common sources of stale-content bugs and rollout issues.",
         severity: "suggested",
-        nextCommands: ["/openwebf:host-caching", "/openwebf:release-check"],
+        nextCommands: ["/webf:host-caching", "/webf:release-check"],
         templates: profile.suggestedTemplates.filter((t) => t.id.includes("cache") || t.id.startsWith("host/http-cache")),
         docsQueries: ["HttpCacheMode", "Caching", "Deploying Updates"],
       });
@@ -52,7 +52,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
         title: "Instrument FP/FCP/LCP and diagnose slow LCP",
         rationale: "Without metrics, performance work is guesswork; LCP is the best top-line metric for perceived speed.",
         severity: "suggested",
-        nextCommands: ["/openwebf:host-performance"],
+        nextCommands: ["/webf:host-performance"],
         templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("perf/")),
         docsQueries: ["Performance Monitoring", "dumpLoadingState", "Largest Contentful Paint"],
       });
@@ -65,7 +65,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
       title: "Set up the WebF app dev loop",
       rationale: "A stable dev server + WebF runtime loop reduces iteration time dramatically.",
       severity: "quick-win",
-      nextCommands: ["/openwebf:app-quickstart", "/openwebf:app-dev-workflow"],
+      nextCommands: ["/webf:app-quickstart", "/webf:app-dev-workflow"],
       templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("app/")),
       docsQueries: ["WebF Go", "Development Workflow", "Debugging and Performance"],
     });
@@ -75,7 +75,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
       title: "Add a basic testing setup (unit + component)",
       rationale: "Even minimal tests reduce regressions in the WebF app layer.",
       severity: "advanced",
-      nextCommands: ["/openwebf:app-testing"],
+      nextCommands: ["/webf:app-testing"],
       templates: profile.suggestedTemplates.filter(
         (t) => t.id === "app/vitest-config" || t.id === "app/react-testing-library-example",
       ),
@@ -88,7 +88,7 @@ export function buildRecommendations(profile: ProjectProfile, goals: string[] = 
     title: "Plan bridge modules and hybrid UI carefully",
     rationale: "Bridge calls are performance-sensitive; hybrid UI needs constraint-safe widget patterns.",
     severity: "advanced",
-    nextCommands: ["/openwebf:bridge-module", "/openwebf:hybrid-ui"],
+    nextCommands: ["/webf:bridge-module", "/webf:hybrid-ui"],
     templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("bridge-module/") || t.id.startsWith("hybrid-ui/")),
     docsQueries: ["Build Native Plugins", "Build Hybrid UI Components"],
   });

@@ -1,6 +1,6 @@
 # Release checklist
 
-This repo ships a Claude Code marketplace (`.claude-plugin/marketplace.json`) containing the `openwebf` plugin (`webf-plugin/`).
+This repo ships a Claude Code marketplace (`.claude-plugin/marketplace.json`) containing the `webf` plugin (`webf-plugin/`).
 
 ## 1) Validate + test (required)
 
@@ -40,7 +40,7 @@ Then rebuild:
 
 ## 4) Publish
 
-- Ensure the marketplace repo is accessible (GitHub recommended).
+- Ensure the repo is accessible (GitHub recommended).
 - Users can install via:
   - `/plugin marketplace add <owner>/<repo>`
-  - `/plugin install openwebf@openwebf`
+  - `/plugin install webf@openwebf`

@@ -6,7 +6,7 @@ allowed-tools: Bash
 
 # Update OpenWebF Docs Snapshot (Maintainers)
 
-This regenerates `webf-plugin/mcp/data/openwebf-docs.json`.
+This regenerates `mcp/data/openwebf-docs.json`.
 
 ## Steps
 

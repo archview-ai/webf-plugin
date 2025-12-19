@@ -1,6 +1,6 @@
 # MCP Doc Query Recipes (Deployment)
 
-Use these as starting queries for `/openwebf:docs` (offline docs search). For the full playbook, see [SKILL.md](SKILL.md).
+Use these as starting queries for `/webf:docs` (offline docs search). For the full playbook, see [SKILL.md](SKILL.md).
 
 - Query: `Deploying Updates Step 2 Deploy to a CDN`
 - Query: `Cache Headers`

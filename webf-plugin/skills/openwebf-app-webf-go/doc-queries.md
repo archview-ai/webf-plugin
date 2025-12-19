@@ -1,6 +1,6 @@
 # MCP Doc Query Recipes (WebF Go)
 
-Use these with `/openwebf:docs` (or `mcp__openwebf__docs_search`) when you need authoritative guidance. For the full playbook, see [SKILL.md](SKILL.md).
+Use these with `/webf:docs` (or `mcp__openwebf__docs_search`) when you need authoritative guidance. For the full playbook, see [SKILL.md](SKILL.md).
 
 ## WebF Go
 

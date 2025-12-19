@@ -22,4 +22,4 @@ Diagnose the current repo and recommend what to do next.
    - Top 5 checklist items from `mcp__openwebf__project_checks` for the detected type
 1. Ask one routing question:
    - “Do you want to focus on the WebF app layer, the Flutter host layer, or both?”
-1. If the user wants changes applied, suggest creating a checkpoint first, then route them to `/openwebf:init` to generate/apply a minimal safe patch.
+1. If the user wants changes applied, suggest creating a checkpoint first, then route them to `/webf:init` to generate/apply a minimal safe patch.

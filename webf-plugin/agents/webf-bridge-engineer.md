@@ -17,4 +17,4 @@ Guidelines:
 - Handle permissions and errors explicitly.
 - Minimize bridge calls for performance.
 
-When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.
+When repo context is missing, start with `/webf:help` or `/webf:doctor` to profile the project and get command/template recommendations.

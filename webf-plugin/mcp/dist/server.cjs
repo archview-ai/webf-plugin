@@ -18088,29 +18088,29 @@ function recommendedCommandsFor(type) {
   switch (type) {
     case "webf-app":
       return [
-        "/openwebf:app-dev-workflow",
-        "/openwebf:app-testing",
-        "/openwebf:app-deploy-assets",
-        "/openwebf:bridge-module"
+        "/webf:app-dev-workflow",
+        "/webf:app-testing",
+        "/webf:app-deploy-assets",
+        "/webf:bridge-module"
       ];
     case "flutter-host":
       return [
-        "/openwebf:host-add-webf",
-        "/openwebf:host-embedding",
-        "/openwebf:host-hybrid-routing",
-        "/openwebf:host-caching",
-        "/openwebf:host-performance"
+        "/webf:host-add-webf",
+        "/webf:host-embedding",
+        "/webf:host-hybrid-routing",
+        "/webf:host-caching",
+        "/webf:host-performance"
       ];
     case "monorepo":
       return [
-        "/openwebf:doctor",
-        "/openwebf:app-dev-workflow",
-        "/openwebf:host-add-webf",
-        "/openwebf:bridge-module",
-        "/openwebf:release-check"
+        "/webf:doctor",
+        "/webf:app-dev-workflow",
+        "/webf:host-add-webf",
+        "/webf:bridge-module",
+        "/webf:release-check"
       ];
     default:
-      return ["/openwebf:doctor", "/openwebf:docs"];
+      return ["/webf:doctor", "/webf:docs"];
   }
 }
 function safeReadText(filePath) {
@@ -18478,7 +18478,7 @@ function buildRecommendations(profile, goals = []) {
       title: "Establish a baseline Flutter host integration",
       rationale: "Controller lifecycle, bundle loading, and routing patterns are the foundation for a stable OpenWebF host.",
       severity: "quick-win",
-      nextCommands: ["/openwebf:host-add-webf", "/openwebf:host-embedding"],
+      nextCommands: ["/webf:host-add-webf", "/webf:host-embedding"],
       templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("host/") || t.id.startsWith("routing/")),
       docsQueries: ["WebFControllerManager", "WebFBundle", "Embedding WebF", "Hybrid Routing"]
     });
@@ -18488,7 +18488,7 @@ function buildRecommendations(profile, goals = []) {
         title: "Choose an explicit HTTP caching strategy",
         rationale: "Caching and cache-busting are the most common sources of stale-content bugs and rollout issues.",
         severity: "suggested",
-        nextCommands: ["/openwebf:host-caching", "/openwebf:release-check"],
+        nextCommands: ["/webf:host-caching", "/webf:release-check"],
         templates: profile.suggestedTemplates.filter((t) => t.id.includes("cache") || t.id.startsWith("host/http-cache")),
         docsQueries: ["HttpCacheMode", "Caching", "Deploying Updates"]
       });
@@ -18499,7 +18499,7 @@ function buildRecommendations(profile, goals = []) {
         title: "Instrument FP/FCP/LCP and diagnose slow LCP",
         rationale: "Without metrics, performance work is guesswork; LCP is the best top-line metric for perceived speed.",
         severity: "suggested",
-        nextCommands: ["/openwebf:host-performance"],
+        nextCommands: ["/webf:host-performance"],
         templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("perf/")),
         docsQueries: ["Performance Monitoring", "dumpLoadingState", "Largest Contentful Paint"]
       });
@@ -18511,7 +18511,7 @@ function buildRecommendations(profile, goals = []) {
       title: "Set up the WebF app dev loop",
       rationale: "A stable dev server + WebF runtime loop reduces iteration time dramatically.",
       severity: "quick-win",
-      nextCommands: ["/openwebf:app-quickstart", "/openwebf:app-dev-workflow"],
+      nextCommands: ["/webf:app-quickstart", "/webf:app-dev-workflow"],
       templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("app/")),
       docsQueries: ["WebF Go", "Development Workflow", "Debugging and Performance"]
     });
@@ -18520,7 +18520,7 @@ function buildRecommendations(profile, goals = []) {
       title: "Add a basic testing setup (unit + component)",
       rationale: "Even minimal tests reduce regressions in the WebF app layer.",
       severity: "advanced",
-      nextCommands: ["/openwebf:app-testing"],
+      nextCommands: ["/webf:app-testing"],
       templates: profile.suggestedTemplates.filter(
         (t) => t.id === "app/vitest-config" || t.id === "app/react-testing-library-example"
       ),
@@ -18532,7 +18532,7 @@ function buildRecommendations(profile, goals = []) {
     title: "Plan bridge modules and hybrid UI carefully",
     rationale: "Bridge calls are performance-sensitive; hybrid UI needs constraint-safe widget patterns.",
     severity: "advanced",
-    nextCommands: ["/openwebf:bridge-module", "/openwebf:hybrid-ui"],
+    nextCommands: ["/webf:bridge-module", "/webf:hybrid-ui"],
     templates: profile.suggestedTemplates.filter((t) => t.id.startsWith("bridge-module/") || t.id.startsWith("hybrid-ui/")),
     docsQueries: ["Build Native Plugins", "Build Hybrid UI Components"]
   });
@@ -18607,7 +18607,7 @@ if (!templatesPath) {
 }
 var docsStore = DocsStore.loadFromFile(docsPath);
 var templatesStore = TemplatesStore.loadFromFile(templatesPath);
-var server = new Server({ name: "openwebf", version: "0.2.0" }, { capabilities: { tools: {} } });
+var server = new Server({ name: "openwebf", version: "0.3.0" }, { capabilities: { tools: {} } });
 server.setRequestHandler(ListToolsRequestSchema, async () => {
   return {
     tools: [
@@ -18883,7 +18883,7 @@ function buildChecks(type) {
         testing: ["Add Vitest unit tests for business logic", "Add React Testing Library component tests", "Mock network calls"],
         deployment: ["Build static assets (e.g., Vite build)", "Deploy to CDN with proper cache headers", "Implement versioning + rollback strategy"]
       },
-      nextCommands: ["/openwebf:app-dev-workflow", "/openwebf:app-testing", "/openwebf:app-deploy-assets", "/openwebf:bridge-module"]
+      nextCommands: ["/webf:app-dev-workflow", "/webf:app-testing", "/webf:app-deploy-assets", "/webf:bridge-module"]
     };
   }
   if (type === "flutter-host") {
@@ -18900,7 +18900,7 @@ function buildChecks(type) {
         performance: ["Wire FP/FCP/LCP listeners", "Use dumpLoadingState for detailed analysis", "Minimize native binding calls"],
         compliance: ["Review iOS and Play policies for interpreter/updates", "Avoid loading untrusted remote content"]
       },
-      nextCommands: ["/openwebf:host-add-webf", "/openwebf:host-embedding", "/openwebf:host-caching", "/openwebf:host-performance"]
+      nextCommands: ["/webf:host-add-webf", "/webf:host-embedding", "/webf:host-caching", "/webf:host-performance"]
     };
   }
   if (type === "monorepo") {
@@ -18910,13 +18910,13 @@ function buildChecks(type) {
         repo: ["Decide ownership boundaries between webf-app and flutter-host", "Pin compatible versions"],
         release: ["Coordinate asset CDN versioning with host release", "Plan rollback across both layers"]
       },
-      nextCommands: ["/openwebf:doctor", "/openwebf:bridge-module", "/openwebf:release-check"]
+      nextCommands: ["/webf:doctor", "/webf:bridge-module", "/webf:release-check"]
     };
   }
   return {
     ...common,
-    checklists: { unknown: ["Run /openwebf:doctor", "Use /openwebf:docs to explore OpenWebF docs"] },
-    nextCommands: ["/openwebf:doctor", "/openwebf:docs"]
+    checklists: { unknown: ["Run /webf:doctor", "Use /webf:docs to explore OpenWebF docs"] },
+    nextCommands: ["/webf:doctor", "/webf:docs"]
   };
 }
 //# sourceMappingURL=server.cjs.map
