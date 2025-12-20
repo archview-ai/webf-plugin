@@ -15,7 +15,7 @@ Prefer:
 
 If this umbrella Skill is active, route to `openwebf-bridge-module-codegen` and follow its workflow. Keep APIs minimal and explicitly handle permissions and errors.
 
-If repo context is missing, start with `/openwebf:doctor` and then route to the focused Skill.
+If repo context is missing, start with `/webf:doctor` and then route to the focused Skill.
 
 ## Examples
 

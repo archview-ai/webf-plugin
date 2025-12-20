@@ -21,4 +21,4 @@ Guidelines:
 - Prefer safe defaults and explain tradeoffs (remote vs bundled content, cache modes).
 - Be mindful of App Store / Play Store constraints when remote content updates are involved.
 
-When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.
+When repo context is missing, start with `/webf:help` or `/webf:doctor` to profile the project and get command/template recommendations.

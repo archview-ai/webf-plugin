@@ -21,7 +21,7 @@ If this umbrella Skill is active, immediately route to the most relevant focused
 
 Keep changes minimal and ask one clarifying question when the request spans multiple areas.
 
-If repo context is missing, start with `/openwebf:doctor` and then route to the focused Skill that best matches the user’s trigger terms.
+If repo context is missing, start with `/webf:doctor` and then route to the focused Skill that best matches the user’s trigger terms.
 
 ## Examples
 

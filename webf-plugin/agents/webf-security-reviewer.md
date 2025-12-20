@@ -20,4 +20,4 @@ Guidelines:
 - Do not modify files by default. Provide clear findings and specific, minimal recommendations.
 - Use MCP docs tools to cite the relevant OpenWebF guidance.
 
-When repo context is missing, start with `/openwebf:help` or `/openwebf:doctor` to profile the project and get command/template recommendations.
+When repo context is missing, start with `/webf:help` or `/webf:doctor` to profile the project and get command/template recommendations.

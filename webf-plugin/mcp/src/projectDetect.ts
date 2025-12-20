@@ -91,29 +91,29 @@ function recommendedCommandsFor(type: ProjectType): string[] {
   switch (type) {
     case "webf-app":
       return [
-        "/openwebf:app-dev-workflow",
-        "/openwebf:app-testing",
-        "/openwebf:app-deploy-assets",
-        "/openwebf:bridge-module",
+        "/webf:app-dev-workflow",
+        "/webf:app-testing",
+        "/webf:app-deploy-assets",
+        "/webf:bridge-module",
       ];
     case "flutter-host":
       return [
-        "/openwebf:host-add-webf",
-        "/openwebf:host-embedding",
-        "/openwebf:host-hybrid-routing",
-        "/openwebf:host-caching",
-        "/openwebf:host-performance",
+        "/webf:host-add-webf",
+        "/webf:host-embedding",
+        "/webf:host-hybrid-routing",
+        "/webf:host-caching",
+        "/webf:host-performance",
       ];
     case "monorepo":
       return [
-        "/openwebf:doctor",
-        "/openwebf:app-dev-workflow",
-        "/openwebf:host-add-webf",
-        "/openwebf:bridge-module",
-        "/openwebf:release-check",
+        "/webf:doctor",
+        "/webf:app-dev-workflow",
+        "/webf:host-add-webf",
+        "/webf:bridge-module",
+        "/webf:release-check",
       ];
     default:
-      return ["/openwebf:doctor", "/openwebf:docs"];
+      return ["/webf:doctor", "/webf:docs"];
   }
 }
 
@@ -124,4 +124,3 @@ function safeReadText(filePath: string): string | undefined {
     return undefined;
   }
 }
-

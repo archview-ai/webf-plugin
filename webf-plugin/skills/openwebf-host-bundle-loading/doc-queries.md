@@ -1,6 +1,6 @@
 # MCP Doc Query Recipes (Bundle Loading)
 
-Use these as starting queries for `/openwebf:docs` (offline docs search). For the full playbook, see [SKILL.md](SKILL.md).
+Use these as starting queries for `/webf:docs` (offline docs search). For the full playbook, see [SKILL.md](SKILL.md).
 
 - Query: `WebFBundle`
 - Query: `Loading WebF Apps with WebFBundle`

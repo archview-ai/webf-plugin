@@ -1,6 +1,6 @@
 {
-  "name": "openwebf",
-  "version": "0.2.0",
+  "name": "webf",
+  "version": "0.3.0",
   "description": "Developer tools for OpenWebF/WebF: WebF app workflow + Flutter host integration + offline-first OpenWebF docs via MCP.",
   "author": {
     "name": "OpenWebF",

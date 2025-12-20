@@ -1,14 +1,14 @@
 {
   "name": "openwebf",
   "metadata": {
-    "description": "Official Claude Code marketplace for OpenWebF/WebF developer tooling (WebF app workflow, Flutter host integration, MCP offline docs)."
+    "description": "Open-source, self-hosted Claude Code marketplace for OpenWebF/WebF developer tooling (WebF app workflow, Flutter host integration, MCP offline docs)."
   },
   "owner": {
     "name": "OpenWebF"
   },
   "plugins": [
     {
-      "name": "openwebf",
+      "name": "webf",
       "source": "./webf-plugin",
       "description": "Claude Code DevKit for OpenWebF/WebF developers (WebF app + Flutter host + MCP docs)"
     }

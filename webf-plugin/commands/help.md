@@ -6,7 +6,7 @@ allowed-tools: Read, Grep, Glob, mcp__openwebf__project_profile, mcp__openwebf__
 
 # OpenWebF Help
 
-Use this as the main entry point for the `openwebf` plugin.
+Use this as the main entry point for the `webf` plugin.
 
 ## Steps
 
@@ -20,7 +20,7 @@ Use this as the main entry point for the `openwebf` plugin.
    - Bridge modules + hybrid UI
    - Offline docs search via MCP
 1. Based on detected type, present a short ordered list of “start here” commands:
-   - Always include `/openwebf:init` and `/openwebf:doctor`
+   - Always include `/webf:init` and `/webf:doctor`
    - Include the top 3 track-specific commands
 1. Call `mcp__openwebf__recommendations` with `{ "cwd": "<dir>", "goals": [] }` and show the top recommendations as:
    - `severity`
